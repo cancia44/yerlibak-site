@@ -6,20 +6,25 @@
   <title>YerliBak — Yerli Üretim & Menşei Rehberi</title>
   <style>
     :root {
-      --bg: #f7faf8;
+      --bg: #f4f6f3;
       --surface: #ffffff;
-      --primary: #0f6e4a;
-      --primary-dark: #0a4d34;
-      --primary-soft: #e6f4ee;
-      --text: #13261d;
-      --muted: #52685d;
-      --border: #dce8e2;
-      --radius: 16px;
+      --primary: #0b6b4f;
+      --primary-2: #12916b;
+      --primary-soft: #e3f2ec;
+      --accent: #d97706;
+      --text: #102019;
+      --muted: #566960;
+      --border: #dfe8e3;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(16, 32, 25, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(18, 145, 107, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(11, 107, 79, 0.09), transparent 55%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
@@ -27,92 +32,116 @@
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     header {
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky; top: 0; z-index: 20;
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-2), var(--accent)); }
     .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.95rem; color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
-    .btn-sm { background: var(--primary); color: #fff !important; padding: 9px 18px; border-radius: 999px; font-weight: 600; }
+    .btn-sm {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff !important; padding: 10px 18px; border-radius: 999px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(11, 107, 79, 0.22);
+    }
 
     .hero {
-      padding: 60px 0 44px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+      padding: 64px 0 46px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center;
     }
     .badge {
-      display: inline-block; background: var(--primary-soft); color: var(--primary);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(11, 107, 79, 0.16);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; margin-bottom: 16px;
     }
-    h1 { font-size: 2.65rem; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
-    .hero p { font-size: 1.08rem; color: var(--muted); margin-bottom: 26px; max-width: 520px; }
+    h1 { font-size: 2.75rem; line-height: 1.12; margin-bottom: 16px; letter-spacing: -0.025em; }
+    .hero p { font-size: 1.08rem; color: var(--muted); margin-bottom: 28px; max-width: 530px; }
+
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
     .store-btn {
-      display: inline-flex; flex-direction: column; align-items: flex-start;
-      padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); min-width: 170px; transition: 0.2s; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 18px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface); min-width: 178px; transition: 0.2s ease; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(16, 32, 25, 0.04);
     }
-    .store-btn small { font-size: 0.72rem; color: var(--muted); }
-    .store-btn strong { font-size: 0.98rem; color: var(--text); }
-    .store-btn.primary { background: var(--primary); border-color: var(--primary); }
+    .store-btn:hover { transform: translateY(-2px); border-color: rgba(11, 107, 79, 0.35); }
+    .store-btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .store-btn small { display: block; font-size: 0.7rem; color: var(--muted); line-height: 1.1; }
+    .store-btn strong { display: block; font-size: 0.96rem; color: var(--text); line-height: 1.2; }
+    .store-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(11, 107, 79, 0.25);
+    }
     .store-btn.primary small, .store-btn.primary strong { color: #fff; }
-    .store-btn.disabled { opacity: 0.58; cursor: not-allowed; background: #eef3f0; }
+    .store-btn.disabled { opacity: 0.75; cursor: not-allowed; background: #f8faf9; }
+    .store-btn.disabled:hover { transform: none; border-color: var(--border); }
 
-    .phone-frame {
-      width: 280px; margin: 0 auto;
-      background: #111; border-radius: 38px; padding: 10px;
-      box-shadow: 0 24px 50px rgba(15, 110, 74, 0.14);
+    .device-card {
+      background: linear-gradient(180deg, #ffffff, #eef4f0);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+      margin: 0 auto;
     }
-    .phone-screen {
-      background: var(--surface); border-radius: 28px; overflow: hidden;
-      min-height: 520px; display: flex; align-items: center; justify-content: center;
-    }
-    .phone-screen img { width: 100%; height: auto; display: block; }
+    .device-card img { width: 100%; height: auto; border-radius: 22px; display: block; }
 
-    .stats { background: var(--primary); color: #fff; padding: 28px 0; margin: 20px 0 44px; }
+    .stats {
+      background: linear-gradient(135deg, #094d39, #0f7a5a);
+      color: #fff; padding: 30px 0; margin: 24px 0 46px;
+    }
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
-    .stats-grid h3 { font-size: 1.55rem; }
-    .stats-grid p { font-size: 0.9rem; opacity: 0.92; }
+    .stats-grid h3 { font-size: 1.65rem; letter-spacing: -0.02em; }
+    .stats-grid p { font-size: 0.9rem; opacity: 0.9; }
 
     section { padding: 48px 0; }
     .section-title { text-align: center; margin-bottom: 32px; }
-    .section-title h2 { font-size: 2rem; margin-bottom: 8px; }
+    .section-title h2 { font-size: 2.05rem; margin-bottom: 8px; letter-spacing: -0.02em; }
     .section-title p { color: var(--muted); }
 
     .tour-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
     .tour-tab {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; transition: 0.18s;
     }
-    .tour-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tour-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; border-color: transparent;
+    }
     .tour-box {
-      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px;
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 32px;
+      box-shadow: var(--shadow);
     }
-    .tour-copy h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--primary-dark); }
-    .tour-copy p { color: var(--muted); }
+    .tour-copy h3 { font-size: 1.55rem; margin-bottom: 10px; color: var(--primary); }
+    .tour-copy p { color: var(--muted); font-size: 1.02rem; }
 
     .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .shot-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px; text-align: center;
+      padding: 12px; text-align: center; box-shadow: 0 8px 22px rgba(16, 32, 25, 0.04);
     }
-    .shot-card img { width: 100%; border-radius: 12px; display: block; margin-bottom: 10px; }
-    .shot-card strong { display: block; font-size: 0.98rem; color: var(--primary-dark); }
+    .shot-card img { width: 100%; border-radius: 14px; display: block; margin-bottom: 10px; }
+    .shot-card strong { display: block; font-size: 0.98rem; color: var(--primary); }
     .shot-card span { font-size: 0.85rem; color: var(--muted); }
 
     table {
       width: 100%; border-collapse: collapse; background: var(--surface);
       border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(16, 32, 25, 0.04);
     }
     th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--primary-soft); color: var(--primary-dark); }
+    th { background: var(--primary-soft); color: var(--primary); }
 
     .faq-item {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 12px; padding: 16px 20px;
+      border-radius: 14px; margin-bottom: 12px; padding: 16px 20px;
     }
     .faq-item summary { font-weight: 600; cursor: pointer; }
     .faq-item p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
@@ -124,14 +153,14 @@
 
     @media (max-width: 900px) {
       .hero, .tour-box { grid-template-columns: 1fr; text-align: center; }
-      .hero p { margin: 0 auto 24px; }
+      .hero p { margin: 0 auto 26px; }
       .cta-group { justify-content: center; }
       .cards-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .stats-grid, .cards-4 { grid-template-columns: 1fr; }
       .nav-links a:not(.btn-sm) { display: none; }
-      h1 { font-size: 2rem; }
+      h1 { font-size: 2.05rem; }
     }
   </style>
 </head>
@@ -139,7 +168,7 @@
 
 <header>
   <div class="container nav">
-    <div class="brand">YerliBak</div>
+    <div class="brand"><span class="brand-dot"></span>YerliBak</div>
     <nav class="nav-links">
       <a href="#ekranlar">Ekranlar</a>
       <a href="#karsilastir">Karşılaştır</a>
@@ -157,25 +186,42 @@
       <p>Barkodu okut, markayı saniyeler içinde sorgula, eksik veya hatalı ürünleri tek dokunuşla bildir. Kurulum gerektirmeden tarayıcıda hemen kullan.</p>
       <div class="cta-group">
         <a href="#" data-web-link class="store-btn primary">
-          <small>Kurulum gerektirmez</small>
-          <strong>Tarayıcıda Kullan</strong>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+          </svg>
+          <span>
+            <small>Kurulum gerektirmez</small>
+            <strong>Tarayıcıda Kullan</strong>
+          </span>
         </a>
+
         <a href="#" id="play-btn" class="store-btn disabled">
-          <small id="play-sub">Yakında</small>
-          <strong>Google Play</strong>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#34A853" d="M3.6 2.5c-.4.4-.6 1-.6 1.8v15.4c0 .8.2 1.4.6 1.8l.1.1L12.3 13v-.2L3.7 2.4l-.1.1z"/>
+            <path fill="#FBBC05" d="M15.2 15.9 12.3 13v-.2l2.9-2.9.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.4 1.9h-.1z"/>
+            <path fill="#EA4335" d="M15.3 15.8 12.3 12.9 3.6 21.5c.3.3.9.4 1.6 0l10.1-5.7z"/>
+            <path fill="#4285F4" d="M15.3 9.9 5.2 4.2c-.7-.4-1.3-.3-1.6 0l8.7 8.7 3-3z"/>
+          </svg>
+          <span>
+            <small id="play-sub">Yakında</small>
+            <strong>Google Play</strong>
+          </span>
         </a>
+
         <a href="#" id="ios-btn" class="store-btn disabled">
-          <small id="ios-sub">Yakında</small>
-          <strong>App Store</strong>
+          <svg viewBox="0 0 24 24" fill="#111827" aria-hidden="true">
+            <path d="M16.6 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.4.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.2-2.4-.1 0-2.4-.9-2.4-3.9zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/>
+          </svg>
+          <span>
+            <small id="ios-sub">Yakında</small>
+            <strong>App Store</strong>
+          </span>
         </a>
       </div>
     </div>
-    <div>
-      <div class="phone-frame">
-        <div class="phone-screen">
-          <img src="images/ana.jpeg" alt="YerliBak Ara ve Tara Ekranı" onerror="this.replaceWith(createFallback('Ara & Tara (images/ana.jpeg)'))" />
-        </div>
-      </div>
+
+    <div class="device-card">
+      <img src="images/ana.jpeg" alt="YerliBak Ara ve Tara Ekranı" onerror="this.replaceWith(createFallback('ana.jpeg'))" />
     </div>
   </div>
 </main>
@@ -203,10 +249,8 @@
   </div>
 
   <div class="tour-box">
-    <div class="phone-frame">
-      <div class="phone-screen">
-        <img id="tour-img" src="images/ana.jpeg" alt="Seçili YerliBak Ekranı" onerror="this.replaceWith(createFallback(this.alt))" />
-      </div>
+    <div class="device-card" style="max-width: 280px; padding: 12px;">
+      <img id="tour-img" src="images/ana.jpeg" alt="Seçili YerliBak Ekranı" onerror="this.replaceWith(createFallback(this.alt))" />
     </div>
     <div class="tour-copy">
       <h3 id="tour-title">Ara &amp; Tara</h3>
@@ -229,11 +273,7 @@
   </div>
   <table>
     <thead>
-      <tr>
-        <th>Özellik</th>
-        <th>Eski Listeler</th>
-        <th>YerliBak</th>
-      </tr>
+      <tr><th>Özellik</th><th>Eski Listeler</th><th>YerliBak</th></tr>
     </thead>
     <tbody>
       <tr><td>Barkod kontrolü</td><td>Tek tek arama</td><td>Anlık kamera / manuel sorgu</td></tr>
@@ -245,9 +285,7 @@
 </section>
 
 <section id="sss" class="container">
-  <div class="section-title">
-    <h2>Merak ettiklerin</h2>
-  </div>
+  <div class="section-title"><h2>Merak ettiklerin</h2></div>
   <details class="faq-item" open>
     <summary>YerliBak ücretsiz mi?</summary>
     <p>Evet, tamamen ücretsizdir. Ödeme veya abonelik yoktur.</p>
@@ -263,15 +301,13 @@
 </section>
 
 <footer>
-  <div class="container">
-    © 2026 YerliBak · İletişim: cancia48@gmail.com
-  </div>
+  <div class="container">© 2026 YerliBak · İletişim: cancia48@gmail.com</div>
 </footer>
 
 <script>
   function createFallback(label) {
     const div = document.createElement('div');
-    div.style.cssText = 'padding:24px;text-align:center;color:#52685d;font-size:0.9rem;';
+    div.style.cssText = 'padding:24px;text-align:center;color:#566960;font-size:0.9rem;';
     div.innerHTML = '<strong>YerliBak</strong><br/>Görsel bekleniyor: ' + label;
     return div;
   }
