@@ -152,4 +152,171 @@
 <main class="container">
   <div class="hero">
     <div>
-      <span class="badge" id="badge-text">Beta / Test
+      <span class="badge" id="badge-text">Beta / Test Sürümü · v10.0</span>
+      <h1>Alışverişte hızlı kontrol: Bu ürün yerli mi?</h1>
+      <p>Barkodu okut, markayı saniyeler içinde sorgula, eksik veya hatalı ürünleri tek dokunuşla bildir. Kurulum gerektirmeden tarayıcıda hemen kullan.</p>
+      <div class="cta-group">
+        <a href="#" data-web-link class="store-btn primary">
+          <small>Kurulum gerektirmez</small>
+          <strong>Tarayıcıda Kullan</strong>
+        </a>
+        <a href="#" id="play-btn" class="store-btn disabled">
+          <small id="play-sub">Yakında</small>
+          <strong>Google Play</strong>
+        </a>
+        <a href="#" id="ios-btn" class="store-btn disabled">
+          <small id="ios-sub">Yakında</small>
+          <strong>App Store</strong>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <img src="images/ana.jpeg" alt="YerliBak Ara ve Tara Ekranı" onerror="this.replaceWith(createFallback('Ara & Tara (images/ana.jpeg)'))" />
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="stats">
+  <div class="container stats-grid">
+    <div><h3>75.389</h3><p>Toplam marka kaydı</p></div>
+    <div><h3>56.289</h3><p>Yerli &amp; bağımsız kayıt</p></div>
+    <div><h3>19.100</h3><p>Boykot listesi kaydı</p></div>
+    <div><h3>0 ₺</h3><p>Tamamen ücretsiz</p></div>
+  </div>
+</div>
+
+<section id="ekranlar" class="container">
+  <div class="section-title">
+    <h2>Uygulamayı Gez</h2>
+    <p>Bir sekmeye dokun, ilgili ekranı ve işlevini incele.</p>
+  </div>
+
+  <div class="tour-tabs" role="tablist">
+    <button class="tour-tab active" data-shot="images/ana.jpeg" data-title="Ara &amp; Tara" data-desc="Kamerayla barkod okut, 8/13 haneli manuel barkod gir veya hızlı kontrol listesinden anında bak.">Ara &amp; Tara</button>
+    <button class="tour-tab" data-shot="images/kategori.jpeg" data-title="Kategoriler" data-desc="İçecek, gıda, temizlik ve diğer kategorileri Tümü, Boykot Listesinde veya Yerli &amp; Bağımsız filtreleriyle gez.">Kategoriler</button>
+    <button class="tour-tab" data-shot="images/bildirim.jpeg" data-title="Bildirim Merkezi" data-desc="Ürün Bildir, Hatalı Bildir ve Uygulama İstek / Şikayet sekmeleriyle çoklu barkod ve geri bildirim gönder.">Bildirim Merkezi</button>
+    <button class="tour-tab" data-shot="images/ayarlar.jpeg" data-title="Ayarlar &amp; Bilgi" data-desc="Koyu/açık tema, v10.0 veritabanı durumu, güncelleme kontrolü ve yasal bilgilendirme ekranı.">Ayarlar &amp; Bilgi</button>
+  </div>
+
+  <div class="tour-box">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <img id="tour-img" src="images/ana.jpeg" alt="Seçili YerliBak Ekranı" onerror="this.replaceWith(createFallback(this.alt))" />
+      </div>
+    </div>
+    <div class="tour-copy">
+      <h3 id="tour-title">Ara &amp; Tara</h3>
+      <p id="tour-desc">Kamerayla barkod okut, 8/13 haneli manuel barkod gir veya hızlı kontrol listesinden anında bak.</p>
+    </div>
+  </div>
+
+  <div class="cards-4" style="margin-top: 28px;">
+    <div class="shot-card"><img src="images/ana.jpeg" alt="Ara &amp; Tara" onerror="this.replaceWith(createFallback('ana.jpeg'))" /><strong>Ara &amp; Tara</strong><span>Barkod ve hızlı kontrol</span></div>
+    <div class="shot-card"><img src="images/kategori.jpeg" alt="Kategoriler" onerror="this.replaceWith(createFallback('kategori.jpeg'))" /><strong>Kategoriler</strong><span>Filtreli marka listesi</span></div>
+    <div class="shot-card"><img src="images/bildirim.jpeg" alt="Bildirim Merkezi" onerror="this.replaceWith(createFallback('bildirim.jpeg'))" /><strong>Bildirim Merkezi</strong><span>3 sekmeli bildirim akışı</span></div>
+    <div class="shot-card"><img src="images/ayarlar.jpeg" alt="Ayarlar &amp; Bilgi" onerror="this.replaceWith(createFallback('ayarlar.jpeg'))" /><strong>Ayarlar &amp; Bilgi</strong><span>Veritabanı ve tema</span></div>
+  </div>
+</section>
+
+<section id="karsilastir" class="container">
+  <div class="section-title">
+    <h2>Dağınık listelerle uğraşma</h2>
+    <p>Güncel marka verisi her an elinin altında.</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Özellik</th>
+        <th>Eski Listeler</th>
+        <th>YerliBak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Barkod kontrolü</td><td>Tek tek arama</td><td>Anlık kamera / manuel sorgu</td></tr>
+      <tr><td>Veri güncelliği</td><td>Sabit görseller</td><td>GitHub ile canlı güncelleme</td></tr>
+      <tr><td>Hatalı bilgi düzeltme</td><td>Zor ve dağınık</td><td>3 aşamalı bildirim takibi</td></tr>
+      <tr><td>Erişim</td><td>Dosya indir</td><td>Tarayıcıda anında ücretsiz</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sss" class="container">
+  <div class="section-title">
+    <h2>Merak ettiklerin</h2>
+  </div>
+  <details class="faq-item" open>
+    <summary>YerliBak ücretsiz mi?</summary>
+    <p>Evet, tamamen ücretsizdir. Ödeme veya abonelik yoktur.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Google Play ve App Store'a ne zaman gelecek?</summary>
+    <p>Test süreci tamamlandığında mağaza bağlantıları bu sayfadaki butonlarda otomatik olarak aktifleşecektir. Şimdilik kurulum gerektirmeden tarayıcıda kullanabilirsiniz.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Yanlış veya eksik bir marka görürsem ne yapmalıyım?</summary>
+    <p>Uygulama içindeki Bildirim Merkezi'nden Ürün Bildir, Hatalı Bildir veya Uygulama İstek / Şikayet sekmesini kullanabilirsiniz.</p>
+  </details>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 YerliBak · İletişim: cancia48@gmail.com
+  </div>
+</footer>
+
+<script>
+  function createFallback(label) {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:24px;text-align:center;color:#52685d;font-size:0.9rem;';
+    div.innerHTML = '<strong>YerliBak</strong><br/>Görsel bekleniyor: ' + label;
+    return div;
+  }
+
+  document.querySelectorAll('.tour-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tour-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const img = document.getElementById('tour-img');
+      img.src = tab.dataset.shot;
+      img.alt = tab.dataset.title;
+      document.getElementById('tour-title').textContent = tab.dataset.title;
+      document.getElementById('tour-desc').textContent = tab.dataset.desc;
+    });
+  });
+
+  fetch('store-config.json?v=' + Date.now())
+    .then(r => r.json())
+    .then(cfg => {
+      if (cfg.badgeText) document.getElementById('badge-text').textContent = cfg.badgeText;
+      document.querySelectorAll('[data-web-link]').forEach(el => {
+        el.href = cfg.webAppUrl || '#';
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+      const setupStore = (id, subId, url) => {
+        const btn = document.getElementById(id);
+        const sub = document.getElementById(subId);
+        if (url) {
+          btn.classList.remove('disabled');
+          btn.href = url;
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+          sub.textContent = 'İndir';
+        } else {
+          btn.addEventListener('click', e => {
+            e.preventDefault();
+            alert('Henüz mağazada yayında değil. Şimdilik "Tarayıcıda Kullan" butonuyla ücretsiz kullanabilirsiniz.');
+          });
+        }
+      };
+      setupStore('play-btn', 'play-sub', cfg.playStoreUrl);
+      setupStore('ios-btn', 'ios-sub', cfg.appStoreUrl);
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
